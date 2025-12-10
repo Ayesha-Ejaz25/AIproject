@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AI Project Risk Predictor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --c1: #BCEAD5;
+      --c2: #9ED5C5;
+      --c3: #8EC3B0;
+      --text: #123;
+      --primary: #8EC3B0;
+      --primary-dark: #6BA895;
+      --sidebar-bg: #1A2F28;
+      --sidebar-text: #ECFDF5;
+      --card-bg: #ffffff;
+      --body-bg: #F5FCF9;
+      --shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+      --gradient-1: linear-gradient(135deg, var(--c2) 0%, var(--c3) 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: var(--body-bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Header - SAME AS YOUR CSS */
+    .header {
+      background: linear-gradient(135deg, var(--c2), var(--c3));
+      color: white;
+      padding: 25px 40px;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+      z-index: 1;
+    }
+
+    .header-content {
+      flex: 1;
+      z-index: 2;
+    }
+
+    .header-content h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .tagline {
+      color: rgba(255,255,255,0.9);
+      font-size: 1.1rem;
+    }
+
+    /* Main Content */
+    .content-area {
+      flex: 1;
+      padding: 30px;
+      background: var(--body-bg);
+    }
+
+    .main-section {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* DEFAULT: CENTER FORM (before prediction) */
+    .wrapper {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px;
+      transition: 0.4s ease;
+    }
+
+    /* AFTER PREDICT: TWO-COLUMN LAYOUT */
+    .two-col {
+      max-width: 1250px !important;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: start;
+    }
+
+    .card, .right-card {
+      background: var(--card-bg);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(112, 200, 187, 0.8);
+      transition: 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before, .right-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--gradient-1);
+    }
+
+    .right-card { 
+      position: sticky; 
+      top: 20px; 
+      height: fit-content; 
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 44px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      background: var(--gradient-1);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtext { 
+      text-align: center; 
+      opacity: .7; 
+      margin-bottom: 30px; 
+      font-size: 1.1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    label { 
+      font-weight: 500; 
+      margin-bottom: 6px; 
+      display:block; 
+      color: var(--text);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid #dceee8;
+      background: #fafffc;
+      font-size: 15px;
+      transition: 0.25s;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(142, 195, 176, 0.2);
+      background: white;
+      transform: translateY(-2px);
+    }
+
+    button {
+      margin-top: 20px; 
+      width: 100%; 
+      padding: 16px;
+      border-radius: 14px; 
+      border: none;
+      background: var(--gradient-1);
+      font-size: 18px; 
+      font-weight: 600; 
+      color: white;
+      cursor: pointer; 
+      transition: 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: 0.5s;
+    }
+
+    button:hover::before {
+      left: 100%;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(142, 195, 176, 0.4);
+    }
+
+    .result {
+      padding: 25px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(248, 249, 250, 0.8), rgba(233, 236, 239, 0.6));
+      border: 1px solid #d4efe2;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn { 
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result h2 {
+      color: var(--text);
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+    }
+
+    .result h3 {
+      color: var(--text);
+      margin: 20px 0 10px 0;
+      font-size: 1.3rem;
+    }
+
+    .result p {
+      line-height: 1.6;
+      color: var(--text);
+      opacity: 0.8;
+    }
+
+    .result ul {
+      padding-left: 20px;
+      color: var(--text);
+    }
+
+    .result li {
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    /* Footer - SAME AS YOUR CSS */
+    .footer {
+      text-align: center;
+      padding: 25px;
+      color: white;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      background: var(--c2);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header {
+        padding: 20px;
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+      
+      .header-content h1 {
+        font-size: 1.6rem;
+      }
+      
+      .tagline {
+        font-size: 1rem;
+      }
+      
+      .content-area {
+        padding: 20px;
+      }
+      
+      .card, .right-card {
+        padding: 20px;
+      }
+      
+      h1 {
+        font-size: 32px;
+      }
+      
+      .two-col {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .right-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      
+      h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Header - SAME AS YOUR CSS -->
+<header class="header">
+  <div class="header-content">
+    <h1>AI Software Development Risk Prediction Agent</h1>
+    
+  </div>
+</header>
+
+<!-- Main Content -->
+<div class="content-area">
+  <div class="main-section">
+    
+    <!-- DEFAULT: CENTER FORM -->
+    <div id="wrapper" class="wrapper">
+
+      <!-- FORM CARD -->
+      <div class="card form-card">
+        <h1>Project Data</h1>
+        <p class="subtext">Enter your project details to get an AI-based risk evaluation.</p>
+
+        <form id="predict-form">
+          <div class="grid">
+
+            <div>
+              <label>Team Experience Level</label>
+              <select name="Team_Experience_Level">
+                <option value="mixed">Mixed</option>
+                <option value="senior">Senior</option>
+                <option value="junior">Junior</option>
+                <option value="expert">Expert</option>
+              </select>
+            </div>
+
+            <div>
+              <label>Project Type</label>
+              <input name="Project_Type" placeholder="e.g., AI Web App" />
+            </div>
+
+            <div>
+              <label>Team Size</label>
+              <input type="number" name="Team_Size" placeholder="e.g., 6" />
+            </div>
+
+            <div>
+              <label>Project Budget (USD)</label>
+              <input type="number" name="Project_Budget_USD" placeholder="e.g., 15000" />
+            </div>
+
+            <div>
+              <label>Complexity Score (1-10)</label>
+              <input type="number" step="0.1" name="Complexity_Score" placeholder="7.5" />
+            </div>
+
+            <div>
+              <label>Methodology Used</label>
+              <select name="Methodology_Used">
+                <option>Scrum</option>
+                <option>Agile</option>
+                <option>Kanban</option>
+                <option>Waterfall</option>
+              </select>
+            </div>
+
+          </div>
+
+          <button type="submit">Predict Risk</button>
+        </form>
+      </div>
+
+      <!-- RIGHT PANEL (HIDDEN INITIALLY) -->
+      <div id="output" class="right-card" style="display:none;">
+        <div class="result">
+          <h2 id="pred-label"></h2>
+          <h3>Recommended Actions</h3>
+          <p id="rec-text"></p>
+
+          <canvas id="probChart" height="200"></canvas>
+
+          <h3 style="margin-top:25px;">Top Contributing Factors</h3>
+          <ul id="contrib-list"></ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Footer - SAME AS YOUR CSS -->
+<footer class="footer">
+  <p>&copy; 2025 AI Software Project Risk Analyzer. AI-Powered Risk Analysis.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+let chart;
+
+document.getElementById("predict-form").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const fd = new FormData(e.target);
+  const data = {};
+  fd.forEach((v, k) => (data[k] = v));
+
+  // Show loading state
+  const button = e.target.querySelector('button');
+  const originalText = button.innerHTML;
+  button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+  button.disabled = true;
+
+  try {
+    const res = await fetch("/predict", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+
+    const j = await res.json();
+
+    /* 🔥 MAKE LAYOUT TWO-COLUMN AFTER SUBMISSION */
+    document.getElementById("wrapper").classList.add("two-col");
+
+    /* SHOW RESULT PANEL */
+    document.getElementById("output").style.display = "block";
+
+    document.getElementById("pred-label").innerText = "Predicted Risk: " + j.prediction;
+    document.getElementById("rec-text").innerText = j.recommendation;
+
+    const classes = ["Low", "Medium", "High", "Critical"];
+    const probs = classes.map(c => j.probabilities[c] || 0);
+
+    if (chart) chart.destroy();
+
+    chart = new Chart(document.getElementById("probChart"), {
+      type: "bar",
+      data: {
+        labels: classes,
+        datasets: [{
+          data: probs,
+          backgroundColor: ["#8EC3B0","#9ED5C5","#BCEAD5","#7FB6A5"],
+          borderRadius: 8
+        }]
+      },
+      options: { 
+        scales: { 
+          y: { 
+            beginAtZero: true, 
+            max: 1,
+            ticks: {
+              callback: function(value) {
+                return (value * 100) + '%';
+              }
+            }
+          } 
+        },
+        plugins: {
+          legend: {
+            display: false
+          }
+        }
+      }
+    });
+
+    const list = document.getElementById("contrib-list");
+    list.innerHTML = "";
+    j.contributions.forEach(c => {
+      const li = document.createElement("li");
+      li.innerText = `${c.feature}: ${c.value}`;
+      list.appendChild(li);
+    });
+
+  } catch (error) {
+    console.error('Error:', error);
+    alert('Error making prediction. Please try again.');
+  } finally {
+    // Reset button state
+    button.innerHTML = originalText;
+    button.disabled = false;
+  }
+});
+</script>
+
+</body>
+</html>

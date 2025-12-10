@@ -1,0 +1,159 @@
+{
+  "num_cols": [
+    "Team_Size",
+    "Project_Budget_USD",
+    "Estimated_Timeline_Months",
+    "Complexity_Score",
+    "Stakeholder_Count",
+    "Past_Similar_Projects",
+    "External_Dependencies_Count",
+    "Change_Request_Frequency",
+    "Team_Turnover_Rate",
+    "Vendor_Reliability_Score",
+    "Historical_Risk_Incidents",
+    "Communication_Frequency",
+    "Geographical_Distribution",
+    "Schedule_Pressure",
+    "Budget_Utilization_Rate",
+    "Market_Volatility",
+    "Integration_Complexity",
+    "Resource_Availability",
+    "Organizational_Change_Frequency",
+    "Cross_Functional_Dependencies",
+    "Previous_Delivery_Success_Rate",
+    "Technical_Debt_Level",
+    "Project_Start_Month",
+    "Current_Phase_Duration_Months",
+    "Seasonal_Risk_Factor"
+  ],
+  "cat_cols": [
+    "Project_Type",
+    "Methodology_Used",
+    "Team_Experience_Level",
+    "Project_Phase",
+    "Requirement_Stability",
+    "Regulatory_Compliance_Level",
+    "Technology_Familiarity",
+    "Stakeholder_Engagement_Level",
+    "Executive_Sponsorship",
+    "Funding_Source",
+    "Priority_Level",
+    "Project_Manager_Experience",
+    "Org_Process_Maturity",
+    "Data_Security_Requirements",
+    "Key_Stakeholder_Availability",
+    "Tech_Environment_Stability",
+    "Contract_Type",
+    "Resource_Contention_Level",
+    "Industry_Volatility",
+    "Client_Experience_Level",
+    "Change_Control_Maturity",
+    "Risk_Management_Maturity",
+    "Team_Colocation",
+    "Documentation_Quality"
+  ],
+  "top_features": [
+    [
+      "Complexity_Score",
+      0.047064837397936335
+    ],
+    [
+      "Org_Process_Maturity",
+      0.03555149048616579
+    ],
+    [
+      "Team_Experience_Level",
+      0.033299578891044575
+    ],
+    [
+      "Team_Turnover_Rate",
+      0.03149329240269901
+    ],
+    [
+      "Technology_Familiarity",
+      0.030962267825414155
+    ],
+    [
+      "Key_Stakeholder_Availability",
+      0.028085819453245633
+    ],
+    [
+      "Risk_Management_Maturity",
+      0.027650906824482235
+    ],
+    [
+      "Previous_Delivery_Success_Rate",
+      0.027573317064553352
+    ],
+    [
+      "Stakeholder_Engagement_Level",
+      0.02577746754064548
+    ],
+    [
+      "Estimated_Timeline_Months",
+      0.02574573563272135
+    ],
+    [
+      "Project_Manager_Experience",
+      0.02568323768658949
+    ],
+    [
+      "Integration_Complexity",
+      0.02562283324048772
+    ]
+  ],
+  "numeric_means": {
+    "Team_Size": 15.318125,
+    "Project_Budget_USD": 1142935.974978125,
+    "Estimated_Timeline_Months": 17.1478125,
+    "Complexity_Score": 6.19734375,
+    "Stakeholder_Count": 11.1596875,
+    "Past_Similar_Projects": 2.005625,
+    "External_Dependencies_Count": 3.1146875,
+    "Change_Request_Frequency": 1.6375625000000003,
+    "Team_Turnover_Rate": 0.29148125,
+    "Vendor_Reliability_Score": 0.7131687499999999,
+    "Historical_Risk_Incidents": 1.5059375,
+    "Communication_Frequency": 3.5892,
+    "Geographical_Distribution": 3.0340625,
+    "Schedule_Pressure": 0.05302812500000001,
+    "Budget_Utilization_Rate": 0.9461406249999998,
+    "Market_Volatility": 0.496246875,
+    "Integration_Complexity": 5.526640625,
+    "Resource_Availability": 0.650934375,
+    "Organizational_Change_Frequency": 1.2142625,
+    "Cross_Functional_Dependencies": 3.551875,
+    "Previous_Delivery_Success_Rate": 0.75015625,
+    "Technical_Debt_Level": 0.17838125000000002,
+    "Project_Start_Month": 6.4928125,
+    "Current_Phase_Duration_Months": 4.0765625,
+    "Seasonal_Risk_Factor": 1.01153125
+  },
+  "numeric_stds": {
+    "Team_Size": 9.229066663773482,
+    "Project_Budget_USD": 593286.7593476266,
+    "Estimated_Timeline_Months": 6.909212253567243,
+    "Complexity_Score": 2.212581426600146,
+    "Stakeholder_Count": 4.474839371680703,
+    "Past_Similar_Projects": 1.767050751782472,
+    "External_Dependencies_Count": 1.5975478951642577,
+    "Change_Request_Frequency": 1.1685124875643178,
+    "Team_Turnover_Rate": 0.16412302823929828,
+    "Vendor_Reliability_Score": 0.16216317869182728,
+    "Historical_Risk_Incidents": 1.2214089184600503,
+    "Communication_Frequency": 2.1082152072309888,
+    "Geographical_Distribution": 1.397909956361192,
+    "Schedule_Pressure": 0.08864704850689828,
+    "Budget_Utilization_Rate": 0.20122021263931059,
+    "Market_Volatility": 0.28832448352981466,
+    "Integration_Complexity": 2.604844176404725,
+    "Resource_Availability": 0.20054777035250074,
+    "Organizational_Change_Frequency": 0.9583758167304463,
+    "Cross_Functional_Dependencies": 2.3059290935271624,
+    "Previous_Delivery_Success_Rate": 0.14310215087809652,
+    "Technical_Debt_Level": 0.29975396936227133,
+    "Project_Start_Month": 3.4996354581361397,
+    "Current_Phase_Duration_Months": 2.8533008400085946,
+    "Seasonal_Risk_Factor": 0.03193986965279449
+  }
+}
